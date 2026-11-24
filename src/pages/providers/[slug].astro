@@ -23,14 +23,14 @@ const extra: Record<string, { facts: { n: string; l: string }[]; treats: string[
     treats: ['ankle-sprains', 'tendonitis-and-tears', 'diabetic-neuropathy', 'foot-ulcers'],
     life: 'Dr. Stewart is a former college baseball player and loves golf. He volunteers at local sports events, so he knows how much a healthy foot matters to an athlete.',
   },
-  'antonius-su': {
+  'morgan-shano': {
     facts: [
-      { n: '1998', l: 'Founded the practice in Chandler' },
-      { n: 'Board-certified', l: 'In foot surgery' },
-      { n: 'Air Force', l: 'Cared for U.S. Air Force members after surgical residency' },
+      { n: 'Chief resident', l: 'In her final year of 3-year surgical residency in Denver' },
+      { n: 'Arizona native', l: 'Born and raised in Gilbert' },
+      { n: 'Full range', l: 'Sports injuries to total joint replacements' },
     ],
-    treats: ['bunions', 'ingrown-toenails', 'flat-feet', 'heel-spurs'],
-    life: 'Dr. Su lives in Chandler with his wife and three children. His goal is simple: keep your feet healthy so you can live every day to the fullest.',
+    treats: ['ankle-sprains', 'bunions', 'arthritis', 'foot-ulcers'],
+    life: 'When Dr. Shano is not in the clinic, she enjoys the outdoors with her red Labrador, Naira. She loves to travel, read, play pickleball and spend time with friends and family in the Arizona sun.',
   },
 };
 const e = extra[p.slug];
@@ -80,7 +80,7 @@ paragraphs.forEach((s, i) => { if (i % 2 === 0) groups.push(s); else groups[grou
     <div class="mx-auto max-w-[1400px]">
       <Reveal client:visible>
         <p class="eyebrow">What Dr. {last} treats</p>
-        <h2 class="mt-5 max-w-2xl text-[clamp(2.2rem,4.6vw,3.8rem)] text-navy-900">Common reasons patients <em class="text-gold">come to see him.</em></h2>
+        <h2 class="mt-5 max-w-2xl text-[clamp(2.2rem,4.6vw,3.8rem)] text-navy-900">Common reasons patients <em class="text-gold">come to see Dr. {last}.</em></h2>
       </Reveal>
       <ul class="mt-12 grid gap-px bg-navy-900/15 sm:grid-cols-2 lg:grid-cols-4">
         {treats.map((c, i) => (

@@ -243,7 +243,7 @@ export default function Header() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#060f24]/95 via-[#060f24]/25 via-40% to-transparent" />
                 <div className="relative flex h-full min-h-[240px] flex-col justify-end p-7">
                   <p className="font-serif text-3xl">Two surgeons, one plan</p>
-                  <p className="mt-2 text-sm text-white/75">Dr. Stewart and Dr. Su plan your care together.</p>
+                  <p className="mt-2 text-sm text-white/75">Dr. Stewart and Dr. Shano plan your care together.</p>
                   <a href={site.bookingUrl} className="btn btn-book mt-5 self-start !min-h-[44px] !text-[12px]">Book Appointment</a>
                 </div>
               </div>

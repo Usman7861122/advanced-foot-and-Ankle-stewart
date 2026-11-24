@@ -42,14 +42,14 @@ export const providers = [
     focus: ['Trauma and sports medicine', 'Diabetic care', 'Reconstructive surgery'],
   },
   {
-    slug: 'antonius-su',
-    name: 'Antonius Su, DPM',
-    role: 'Founder · Board-certified in foot surgery',
-    short: 'Founded the practice in Chandler in 1998. He keeps patients\' feet healthy for life, so they can live every day to the fullest.',
-    creds: 'DPM, California School of Podiatric Medicine · Surgical residency, Santa Ana',
-    img: '/images/provider-su.jpg',
-    bio: 'Dr. Su founded Advanced Foot and Ankle Specialists of Arizona in Chandler in 1998. He is board-certified in foot surgery. His goal is to help patients live their lives to the fullest by keeping their feet healthy. He studied at San Francisco State University and the California School of Podiatric Medicine in Oakland, then did two years of surgical residency at Western Medical Trauma Center in Santa Ana and three years caring for U.S. Air Force members in Fairfield, California. He lives in Chandler with his wife and three children.',
-    focus: ['Foot surgery', 'Founder, since 1998', 'Surgical residency trained'],
+    slug: 'morgan-shano',
+    name: 'Morgan Shano, DPM',
+    role: 'Board-qualified foot and ankle surgeon',
+    short: 'Sports injuries, forefoot and rearfoot deformities, arthroscopy, trauma, wound care, diabetic care, arthritis, complex reconstructions and total joint replacements.',
+    creds: 'DPM, Midwestern University · 3-year surgical residency, Denver (chief resident)',
+    img: '/images/provider-shano.jpg',
+    bio: 'Dr. Shano is a board-qualified foot and ankle surgeon with expert training in a broad variety of foot and ankle problems. These include sports injuries, forefoot and rearfoot deformities, arthroscopy, trauma, wound care, diabetic care, arthritic conditions, complex reconstructions and total joint replacements. She is an Arizona native, born and raised in Gilbert. She earned her bachelor\'s degree in Physiology at the University of Arizona, her master\'s degree in Biomedical Sciences at Regis University in Denver, Colorado, and her Doctorate of Podiatric Medicine at Midwestern University in Glendale, Arizona. She returned to Denver for three years of surgical residency at the Highlands-Presbyterian/St. Luke\'s Medical Center, where she served as chief resident in her final year. At Advanced Foot & Ankle Specialists of Arizona, Dr. Shano aims to give patient-specific care. She wants her patients to feel heard, understood and involved in their treatment plan, so they can get back on their feet doing what they love.',
+    focus: ['Sports injuries', 'Surgery and reconstruction', 'Wound and diabetic care'],
   },
 ];
 
@@ -61,10 +61,7 @@ export const testimonials = [
   { name: 'John S.', text: 'The staff are friendly, prompt and attentive from the moment you walk in.' },
   { name: 'Kim D.', text: 'My ingrown toenail was treated without pain and healed beautifully.' },
   { name: 'Jacci C.', text: 'Dr. Stewart is kind, caring and so easy to talk to.' },
-  { name: 'Tre F.', text: 'Dr. Su explained everything clearly and gave me alternatives for my pain.' },
-  { name: 'Lynne H.', text: 'Dr. Su is caring and never rushed. He even made me laugh.' },
   { name: 'Thomas E.', text: 'Simple, easy-to-understand guidance on how to heal.' },
-  { name: 'Wanda B.', text: 'Every visit with Dr. Su has been a positive one.' },
 ];
 
 import blogPosts from './blog-posts.json';
