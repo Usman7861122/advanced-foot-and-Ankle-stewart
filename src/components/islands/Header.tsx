@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { site, providers } from '../../data/site';
 import { services } from '../../data/services';
-import { conditions } from '../../data/conditions';
+import { conditions, conditionGroups } from '../../data/conditions';
 
 type MegaKey = 'services' | 'conditions' | 'providers';
 type ColKey = 'services' | 'conditions';
@@ -25,19 +25,19 @@ const MEGA: Record<ColKey, {
       links: list.map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
     })),
     feature: {
-      img: '/images/heel-pain-exam.jpg',
+      img: '/images/menu-services.jpg',
       title: 'Not sure where to start?',
       text: 'Tell us where it hurts. We will guide you to the right care.',
     },
   },
   conditions: {
     base: '/conditions',
-    columns: Object.entries(groupBy(conditions)).map(([title, list]) => ({
+    columns: conditionGroups.map((title) => [title, groupBy(conditions)[title] ?? []] as const).map(([title, list]) => ({
       title,
       links: list.map((c) => ({ label: c.title, href: `/conditions/${c.slug}` })),
     })),
     feature: {
-      img: '/images/ankle-sprains-3.jpg',
+      img: '/images/menu-conditions.jpg',
       title: 'Clear answers, no rush',
       text: 'Your visit starts with a careful exam and a plain-English plan.',
     },
@@ -168,7 +168,7 @@ export default function Header() {
                         >
                           <a
                             href={l.href}
-                            className="group flex items-center gap-3 py-1.5 font-serif text-[1.35rem] text-white/85 transition-all duration-300 hover:translate-x-1.5 hover:text-[#c9a96e]"
+                            className="group flex items-center gap-3 py-1 font-serif text-[1.2rem] leading-snug text-white/85 transition-all duration-300 hover:translate-x-1.5 hover:text-[#c9a96e]"
                           >
                             <span className="h-px w-0 bg-[#c9a96e] transition-all duration-300 group-hover:w-5" aria-hidden="true" />
                             {l.label}
@@ -191,9 +191,9 @@ export default function Header() {
                   alt=""
                   loading="lazy"
                   onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')}
-                  className="absolute inset-0 h-full w-full object-cover object-[52%_40%] opacity-60 transition-transform duration-[1500ms] hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[1500ms] hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060f24] via-[#060f24]/50 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#060f24]/95 via-[#060f24]/25 via-40% to-transparent" />
                 <div className="relative flex h-full min-h-[300px] flex-col justify-end p-7">
                   <p className="font-serif text-3xl">{MEGA[open].feature.title}</p>
                   <p className="mt-2 text-sm text-white/75">{MEGA[open].feature.text}</p>
@@ -239,8 +239,8 @@ export default function Header() {
                 </div>
               </div>
               <div className="relative overflow-hidden rounded-[3px] bg-[#0b1d42]">
-                <img src="/images/about-story.jpg" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-60" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060f24] via-[#060f24]/50 to-transparent" />
+                <img src="/images/about-story.jpg" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#060f24]/95 via-[#060f24]/25 via-40% to-transparent" />
                 <div className="relative flex h-full min-h-[240px] flex-col justify-end p-7">
                   <p className="font-serif text-3xl">Two surgeons, one plan</p>
                   <p className="mt-2 text-sm text-white/75">Dr. Stewart and Dr. Su plan your care together.</p>

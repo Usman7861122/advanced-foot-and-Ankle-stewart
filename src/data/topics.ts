@@ -1,6 +1,8 @@
 // Plain-English page content for the dropdown pages (services and conditions).
 // Photos live in /public/images as <prefix>-1.jpg, -2.jpg, -3.jpg.
 // `order` sets which photo is used for: [intro, treatment, wide band].
+import { moreTopics } from './topics-more';
+
 export type Topic = {
   prefix: string;
   order?: [number, number, number];
@@ -649,5 +651,5 @@ export const conditionTopic: Record<string, string> = {
   'tendonitis-and-tears': 'tendonitis',
 };
 export function topicFor(slug: string): Topic | undefined {
-  return topics[slug] ?? topics[conditionTopic[slug]];
+  return topics[slug] ?? moreTopics[slug] ?? topics[conditionTopic[slug]];
 }

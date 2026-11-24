@@ -3,15 +3,19 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import Contact from '../../components/home/Contact.astro';
 import Reveal from '../../components/islands/Reveal';
 import Button from '../../components/ui/Button.astro';
-import { conditions } from '../../data/conditions';
+import { conditions, conditionGroups } from '../../data/conditions';
 import { topicFor } from '../../data/topics';
-const groups = [...new Set(conditions.map((c) => c.group))];
+const groups = conditionGroups.filter((g) => conditions.some((c) => c.group === g));
 const slugify = (g: string) => g.toLowerCase().replace(/[^a-z]+/g, '-');
 const intro: Record<string, string> = {
-  'Heel & Arch': 'Pain under the heel and arch, and feet that tire easily.',
-  'Toes & Forefoot': 'Bumps, nails and pain in the front of the foot.',
-  'Ankle & Tendons': 'Twists, sprains and sore or torn tendons.',
-  'Nerves, Skin & Joints': 'Nerve changes, skin and nail problems, and painful joints.',
+  'Heel & Arch': 'Pain under or behind the heel, and feet with low or high arches.',
+  'Tendons & Ankle': 'Sore or torn tendons, and twisted or sprained ankles.',
+  'Big Toe & Toe Deformities': 'Bumps and bent toes that rub in shoes and hurt.',
+  'Ball of Foot & Toe Joints': 'Pain in the ball of the foot and the joints of the toes.',
+  'Skin & Nails': 'Nail, skin and heel problems, from ingrown nails to warts.',
+  'Fractures, Arthritis & Gout': 'Broken bones, stiff joints and sudden joint pain.',
+  'Nerve Conditions': 'Numbness, tingling, burning and pinched nerves.',
+  'Diabetic Foot': 'Wounds, infections and bone changes linked to diabetes.',
 };
 const photo = (slug: string) => {
   if (slug === 'plantar-fasciitis') return '/images/pf-insole.jpg';
