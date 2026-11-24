@@ -29,7 +29,7 @@ const extra: Record<string, { facts: { n: string; l: string }[]; treats: string[
       { n: 'Arizona native', l: 'Born and raised in Gilbert' },
       { n: 'Full range', l: 'Sports injuries to total joint replacements' },
     ],
-    treats: ['ankle-sprains', 'bunions', 'arthritis', 'foot-ulcers'],
+    treats: [],
     life: 'When Dr. Shano is not in the clinic, she enjoys the outdoors with her red Labrador, Naira. She loves to travel, read, play pickleball and spend time with friends and family in the Arizona sun.',
   },
 };
@@ -76,6 +76,7 @@ paragraphs.forEach((s, i) => { if (i % 2 === 0) groups.push(s); else groups[grou
     </Reveal>
   </section>
 
+  {treats.length > 0 && (
   <section class="bg-ivory px-6 py-24 lg:px-10 lg:py-32">
     <div class="mx-auto max-w-[1400px]">
       <Reveal client:visible>
@@ -96,6 +97,7 @@ paragraphs.forEach((s, i) => { if (i % 2 === 0) groups.push(s); else groups[grou
       </ul>
     </div>
   </section>
+  )}
 
   <section class="relative isolate overflow-hidden bg-navy-950 text-white">
     <img src="/images/about-community.jpg" alt="" loading="lazy" class="absolute inset-0 -z-20 h-full w-full object-cover" />
