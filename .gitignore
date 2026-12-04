@@ -5,3 +5,7 @@ dist
 .DS_Store
 .tmp-preview
 sheet.jpg
+
+# scratch previews
+.tmp-*
+sheet.jpg
