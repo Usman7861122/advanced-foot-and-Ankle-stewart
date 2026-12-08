@@ -1,4 +1,4 @@
-export const localCity = 'City, ST'; // TODO
+export const localCity = 'Chandler, AZ';
 export const localAreas: string[] = []; // nearby cities, client reviews list
 
 export function localFor(topic: string, kind: 'service' | 'condition' | 'group') {

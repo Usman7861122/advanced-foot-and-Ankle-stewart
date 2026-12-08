@@ -10,7 +10,7 @@ const redirects = Object.fromEntries(posts.map((p) => [`/post/${p.slug}`, `/blog
 redirects['/blog-archive'] = '/blog';
 
 export default defineConfig({
-  site: 'https://www.advancedfootankle.com', // TODO: real domain
+  site: 'https://www.advancedfootankle.com',
   integrations: [react(), sitemap()],
   vite: { plugins: [tailwindcss()] },
   redirects,
