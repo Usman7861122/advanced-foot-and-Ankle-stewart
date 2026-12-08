@@ -3,7 +3,7 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import Reveal from '../../components/islands/Reveal';
 import Button from '../../components/ui/Button.astro';
 import Contact from '../../components/home/Contact.astro';
-import { providers } from '../../data/site';
+import { providers, site } from '../../data/site';
 import { conditions } from '../../data/conditions';
 
 export function getStaticPaths() {
@@ -58,7 +58,7 @@ paragraphs.forEach((s, i) => { if (i % 2 === 0) groups.push(s); else groups[grou
         <ul class="mt-8 flex flex-wrap gap-2">
           {p.focus.map((f) => <li class="border border-navy-900/25 px-4 py-2 text-sm text-navy-900/80" style="border-radius:3px">{f}</li>)}
         </ul>
-        <div class="mt-10 flex flex-wrap gap-4"><Button book variant="book-dark">Book with Dr. {last}</Button><Button href="tel:4809639000" variant="outline">Call 480-963-9000</Button></div>
+        <div class="mt-10 flex flex-wrap gap-4"><Button book variant="book-dark">Book with Dr. {last}</Button><Button href={site.phoneHref} variant="outline">Call 480-963-9000</Button></div>
       </Reveal>
     </div>
   </section>

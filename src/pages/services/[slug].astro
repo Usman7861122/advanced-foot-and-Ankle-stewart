@@ -1,4 +1,5 @@
 ---
+import { conditionLinksFor } from '../../data/pairs';
 import PageLayout from '../../layouts/PageLayout.astro';
 import Contact from '../../components/home/Contact.astro';
 import Button from '../../components/ui/Button.astro';
@@ -25,6 +26,7 @@ const steps = [
   { t: 'A clear plan', d: 'You hear what we found, in plain words, with every option explained, simple care first.' },
   { t: 'Support to recovery', d: 'We follow up, adjust the plan and help you stay active and pain-free.' },
 ];
+const pairLinks = conditionLinksFor(s.slug);
 ---
 <PageLayout title={`${s.title} in Chandler, AZ`} eyebrow={s.group} lede={s.summary.length < 120 ? `${s.summary} We explain every option in plain words, with simple care first.` : s.summary} image={hero}>
   {s.slug === 'heel-pain' && <HeelPain />}
@@ -49,6 +51,16 @@ const steps = [
           <p class="mt-3 font-serif text-3xl">Ready for relief?</p>
           <div class="mt-6"><Button book variant="book">Book Appointment</Button></div>
         </aside>
+      </div>
+    </section>
+  )}
+  {pairLinks.length > 0 && (
+    <section class="bg-ivory px-6 pb-16 pt-4 lg:px-10">
+      <div class="mx-auto max-w-[1400px] border-t border-navy-900/15 pt-8">
+        <p class="eyebrow">Keep reading</p>
+        <ul class="mt-4 flex flex-wrap gap-x-10 gap-y-3 text-lg">
+          {pairLinks.map((l) => <li><a href={l.href} class="link-line text-navy-900">{l.label} <span class="text-gold" aria-hidden="true">→</span></a></li>)}
+        </ul>
       </div>
     </section>
   )}

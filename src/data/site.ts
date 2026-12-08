@@ -67,5 +67,5 @@ export const testimonials = [
 import blogPosts from './blog-posts.json';
 export const posts = blogPosts as {
   slug: string; title: string; date: string; category: string; author: string;
-  excerpt: string; readTime: string; img: string; body: string[];
+  excerpt: string; description: string; readTime: string; img: string; body: string[];
 }[];

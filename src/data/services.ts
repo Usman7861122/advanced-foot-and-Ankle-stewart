@@ -29,10 +29,10 @@ export const services: Service[] = [
 
 // Six featured cards for the home page flip boxes
 export const featured = [
-  { slug: 'heel-pain', title: 'Heel Pain & Plantar Fasciitis', img: '/images/svc-heel-pain.jpg', short: 'Take the first step without the sting.', back: 'Stretching, supports, laser therapy and targeted care for lasting relief.' },
-  { slug: 'bunions', title: 'Bunions', img: '/images/svc-bunions.jpg', short: 'Comfort for your forefoot.', back: 'Simple care first. Surgery when it is the right choice.' },
-  { slug: 'sports-injuries', title: 'Sports & Ankle Injuries', img: '/images/svc-ankle.jpg', short: 'Heal well. Return stronger.', back: 'Sprains, strains and tendon problems treated with a clear plan to get you moving.' },
-  { slug: 'diabetic-foot-care', title: 'Diabetic Foot Care', img: '/images/svc-diabetic.jpg', short: 'Protect every step.', back: 'Regular checks, wound care and nerve care to keep problems small.' },
-  { slug: 'custom-orthotics', title: 'Custom Orthotics', img: '/images/svc-orthotics.jpg', short: 'Support made for your feet.', back: 'Inserts built from your own foot shape to ease pain and improve balance.' },
-  { slug: 'mls-laser-therapy', title: 'MLS Laser Therapy', img: '/images/svc-laser.jpg', short: 'Gentle light. Real relief.', back: 'A drug-free, in-office treatment that calms pain and inflammation.' },
+  { slug: 'heel-pain', title: 'Heel Pain & Plantar Fasciitis', img: '/images/svc-heel-pain.jpg', alt: 'Close-up of a red, painful heel on a person standing barefoot', short: 'Take the first step without the sting.', back: 'Stretching, supports, laser therapy and targeted care for lasting relief.' },
+  { slug: 'bunions', title: 'Bunions', img: '/images/svc-bunions.jpg', alt: 'Podiatrist in blue gloves examining a bunion on a big toe', short: 'Comfort for your forefoot.', back: 'Simple care first. Surgery when it is the right choice.' },
+  { slug: 'sports-injuries', title: 'Sports & Ankle Injuries', img: '/images/svc-ankle.jpg', alt: 'Hands massaging a sore ankle', short: 'Heal well. Return stronger.', back: 'Sprains, strains and tendon problems treated with a clear plan to get you moving.' },
+  { slug: 'diabetic-foot-care', title: 'Diabetic Foot Care', img: '/images/svc-diabetic.jpg', alt: 'Clinician marking the sole of a patient\'s foot during a foot exam', short: 'Protect every step.', back: 'Regular checks, wound care and nerve care to keep problems small.' },
+  { slug: 'custom-orthotics', title: 'Custom Orthotics', img: '/images/svc-orthotics.jpg', alt: 'Doctor holding two shoe insoles next to more orthotic inserts', short: 'Support made for your feet.', back: 'Inserts built from your own foot shape to ease pain and improve balance.' },
+  { slug: 'mls-laser-therapy', title: 'MLS Laser Therapy', img: '/images/svc-laser.jpg', alt: 'Therapist treating a patient\'s foot during a physio session', short: 'Gentle light. Real relief.', back: 'A drug-free, in-office treatment that calms pain and inflammation.' },
 ];

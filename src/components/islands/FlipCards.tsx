@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent } from 'react';
 
-type Card = { slug: string; title: string; short: string; back: string; img: string };
+type Card = { slug: string; title: string; short: string; back: string; img: string; alt: string };
 
 export default function FlipCards({ cards }: { cards: Card[] }) {
   const [on, setOn] = useState<string | null>(null);
@@ -31,7 +31,7 @@ export default function FlipCards({ cards }: { cards: Card[] }) {
               <div className="absolute inset-0 overflow-hidden rounded-[3px] bg-[#0b1d42] [backface-visibility:hidden]">
                 <img
                   src={c.img}
-                  alt=""
+                  alt={c.alt}
                   loading="lazy"
                   width={800}
                   height={800}

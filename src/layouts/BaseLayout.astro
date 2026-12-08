@@ -4,14 +4,18 @@ import Header from '../components/islands/Header';
 import Footer from '../components/sections/Footer.astro';
 import CookieConsent from '../components/ui/CookieConsent.astro';
 import { site } from '../data/site';
+import { seoFor } from '../data/seo';
 
 interface Props { title?: string; description?: string; noindex?: boolean; ogImage?: string }
 const {
-  title = `Podiatrist in Chandler, AZ | ${site.clinic}`,
-  description = site.description,
+  title: titleProp = `Podiatrist in Chandler, AZ | ${site.clinic}`,
+  description: descriptionProp = site.description,
   noindex = false,
   ogImage = '/images/hero-1-runner.jpg',
 } = Astro.props;
+const override = seoFor(Astro.url.pathname);
+const title = override.title ?? titleProp;
+const description = override.description ?? descriptionProp;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
 const og = new URL(ogImage, Astro.site ?? site.url);
 ---
@@ -33,7 +37,8 @@ const og = new URL(ogImage, Astro.site ?? site.url);
     <meta property="og:image" content={og} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b1d42" />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
