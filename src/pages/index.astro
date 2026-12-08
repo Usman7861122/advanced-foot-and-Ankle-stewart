@@ -38,6 +38,7 @@ const ld = {
     postalCode: a.zip,
     addressCountry: 'US',
   },
+  ...(site.geo ? { geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng } } : {}),
   areaServed: { '@type': 'City', name: 'Chandler, AZ' },
   openingHoursSpecification: [
     { '@type': 'OpeningHoursSpecification', dayOfWeek: dayMap['Monday – Thursday'], opens: '08:00', closes: '17:00' },
@@ -53,6 +54,7 @@ const ld = {
 };
 ---
 <BaseLayout>
+  <link slot="head" rel="preload" as="image" href="/images/hero-1-runner.jpg" imagesrcset="/images/hero-1-runner-640.jpg 640w, /images/hero-1-runner-1024.jpg 1024w, /images/hero-1-runner.jpg 1600w" imagesizes="100vw" fetchpriority="high" />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} slot="head" />
   <Hero />
   <About />

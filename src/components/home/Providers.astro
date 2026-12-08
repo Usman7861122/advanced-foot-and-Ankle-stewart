@@ -46,7 +46,7 @@ const first = (n: string) => `Dr. ${n.split(',')[0].split(' ').slice(-1)[0]}`;
                   <ul class="mt-4 flex flex-wrap gap-2">
                     {p.focus.map((f) => <li class="rounded-[4px] border border-white/30 px-3 py-1 text-[11px] tracking-wide text-white/85">{f}</li>)}
                   </ul>
-                  <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 pb-1"><Button book class="!min-h-[44px] !text-[12px]">Book with {first(p.name)}</Button><a href={`/providers/${p.slug}`} class="link-line text-[12px] uppercase tracking-[0.2em] text-white/80">Full profile →</a></div>
+                  <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 pb-1"><Button book class="!min-h-[44px] !text-[12px]">Book with {first(p.name)}</Button><a href={`/providers/${p.slug}/`} class="link-line text-[12px] uppercase tracking-[0.2em] text-white/80">Full profile →</a></div>
                 </div>
               </div>
             </div>

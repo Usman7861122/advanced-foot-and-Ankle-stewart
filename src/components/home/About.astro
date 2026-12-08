@@ -33,13 +33,12 @@ const pillars = [
             class="absolute inset-0 h-full w-full object-cover"
             src="/images/about-video.mp4"
             poster="/images/about-video-poster.jpg"
-            width="864"
-            height="1080"
-            autoplay
+            width="720"
+            height="900"
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
             aria-label="Short film about Advanced Foot and Ankle Specialists: a foot exam, laser therapy and an athlete back on the trail"
           ></video>
           <div
@@ -80,7 +79,7 @@ const pillars = [
         </ul>
 
         <div class="mt-10 flex flex-wrap gap-4">
-          <Button href="/about" variant="outline" class="text-navy-900">Our story</Button>
+          <Button href="/about/" variant="outline" class="text-navy-900">Our story</Button>
           <Button book variant="book-dark">Book Appointment</Button>
         </div>
       </div>
@@ -90,9 +89,15 @@ const pillars = [
 
 <script>
   const v = document.getElementById('about-video') as HTMLVideoElement | null;
-  if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    v.removeAttribute('autoplay');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (v && reduced) {
     v.pause();
+  } else if (v) {
+    // Load and play only while the video is on screen.
+    new IntersectionObserver(
+      (entries) => entries.forEach((e) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause())),
+      { threshold: 0.25 },
+    ).observe(v);
   }
 
   // Small caption on the video, bottom left. It follows the three scenes

@@ -22,7 +22,7 @@ const MEGA: Record<ColKey, {
     base: '/services',
     columns: Object.entries(groupBy(services)).map(([title, list]) => ({
       title,
-      links: list.map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
+      links: list.map((s) => ({ label: s.title, href: `/services/${s.slug}/` })),
     })),
     feature: {
       img: '/images/menu-services.jpg',
@@ -34,7 +34,7 @@ const MEGA: Record<ColKey, {
     base: '/conditions',
     columns: conditionGroups.map((title) => [title, groupBy(conditions)[title] ?? []] as const).map(([title, list]) => ({
       title,
-      links: list.map((c) => ({ label: c.title, href: `/conditions/${c.slug}` })),
+      links: list.map((c) => ({ label: c.title, href: `/conditions/${c.slug}/` })),
     })),
     feature: {
       img: '/images/menu-conditions.jpg',
@@ -89,8 +89,8 @@ export default function Header() {
           <img
             src="/images/logo.webp"
             alt={site.clinic}
-            width={768}
-            height={309}
+            width={400}
+            height={161}
             className={`w-auto brightness-0 invert transition-[height] duration-500 ${solid ? 'h-12' : 'h-16'}`}
           />
         </a>
@@ -223,7 +223,7 @@ export default function Header() {
                 <ul className="grid grid-cols-2 gap-8">
                   {providers.map((p, i) => (
                     <motion.li key={p.slug} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.06 * i, duration: 0.3 }}>
-                      <a href={`/providers/${p.slug}`} className="group flex items-center gap-5">
+                      <a href={`/providers/${p.slug}/`} className="group flex items-center gap-5">
                         <img src={p.img} alt="" loading="lazy" className="h-24 w-24 shrink-0 rounded-[3px] object-cover object-[50%_12%] transition-transform duration-500 group-hover:scale-[1.04]" />
                         <span>
                           <span className="block font-serif text-[1.5rem] text-white/90 transition-colors duration-300 group-hover:text-[#c9a96e]">{p.name}</span>
@@ -235,7 +235,7 @@ export default function Header() {
                   ))}
                 </ul>
                 <div className="mt-8">
-                  <a href="/providers" className="link-line inline-block text-[12px] uppercase tracking-[0.2em] text-[#c9a96e]">Meet the whole team →</a>
+                  <a href="/providers/" className="link-line inline-block text-[12px] uppercase tracking-[0.2em] text-[#c9a96e]">Meet the whole team →</a>
                 </div>
               </div>
               <div className="relative overflow-hidden rounded-[3px] bg-[#0b1d42]">

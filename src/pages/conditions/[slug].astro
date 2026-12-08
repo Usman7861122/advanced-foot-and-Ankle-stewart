@@ -18,7 +18,7 @@ const hero =
   c.slug === 'plantar-fasciitis' ? '/images/pf-insole.jpg'
   : topic ? `/images/${topic.prefix}-${(topic.order ?? [1, 2, 3])[2]}.jpg`
   : '/images/about-doctor.jpg';
-const relatedList = (related.length ? related : conditions.filter((x) => x.slug !== c.slug).slice(0, 3)).slice(0, 4).map((o) => ({ title: o.title, href: `/conditions/${o.slug}` }));
+const relatedList = (related.length ? related : conditions.filter((x) => x.slug !== c.slug).slice(0, 3)).slice(0, 4).map((o) => ({ title: o.title, href: `/conditions/${o.slug}/` }));
 const pairLinks = serviceLinksFor(c.slug);
 ---
 <PageLayout title={`${c.title} in Chandler, AZ`} eyebrow={c.group} lede={c.summary.length < 120 ? `${c.summary} We explain every option in plain words, with simple care first.` : c.summary} image={hero}>

@@ -1,4 +1,5 @@
 ---
+import { site } from '../../data/site';
 interface Props { title: string; eyebrow?: string; lede?: string; image?: string; imageAlt?: string; position?: string }
 const { title, eyebrow, lede, image, imageAlt = '', position = 'center' } = Astro.props;
 const alt = imageAlt || `${title} care at Advanced Foot & Ankle Specialists`;
@@ -13,13 +14,16 @@ const segs = Astro.url.pathname.split('/').filter(Boolean);
 const names: Record<string, string> = { about: 'About', services: 'Services', conditions: 'Conditions', blog: 'Blog', contact: 'Contact', press: 'News', providers: 'Providers' };
 const crumbs = [{ label: 'Home', href: '/' }, ...segs.map((s, i) => ({
   label: i === segs.length - 1 ? main : (names[s] ?? s),
-  href: i === segs.length - 1 ? undefined : '/' + segs.slice(0, i + 1).join('/'),
+  href: i === segs.length - 1 ? undefined : '/' + segs.slice(0, i + 1).join('/') + '/',
 }))];
 // Nearby area line, shown on service and condition pages
 const showAreas = segs.length === 2 && (segs[0] === 'services' || segs[0] === 'conditions');
 const ld = {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label })),
+  itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem', position: i + 1, name: c.label,
+    item: new URL(c.href ?? Astro.url.pathname, Astro.site ?? site.url).href,
+  })),
 };
 ---
 <section class="relative isolate overflow-hidden bg-navy-950 px-6 pb-20 pt-40 text-white lg:px-10 lg:pb-28 lg:pt-52">

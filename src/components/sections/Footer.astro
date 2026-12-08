@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
 
   <div class="mx-auto grid max-w-[1400px] gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-10">
     <div>
-      <img src="/images/logo.webp" alt={site.clinic} width="768" height="309" class="h-20 w-auto brightness-0 invert" loading="lazy" />
+      <img src="/images/logo.webp" alt={site.clinic} width="400" height="161" class="h-20 w-auto brightness-0 invert" loading="lazy" />
       <p class="mt-5 max-w-xs text-sm text-white/65">Board-certified podiatrists and surgeons caring for the feet and ankles of adults and children in Chandler, Arizona.</p>
     </div>
     <nav aria-label="Navigate">
@@ -28,8 +28,9 @@ const year = new Date().getFullYear();
       <p class="eyebrow">Services</p>
       <ul class="mt-5 space-y-2.5 text-sm text-white/80">
         {services.filter((s) => ['heel-pain', 'bunions', 'sports-injuries', 'diabetic-foot-care', 'custom-orthotics', 'mls-laser-therapy', 'pediatric-foot-care'].includes(s.slug)).map((s) => (
-          <li><a href={`/services/${s.slug}`} class="link-line">{s.title}</a></li>
+          <li><a href={`/services/${s.slug}/`} class="link-line">{s.title}</a></li>
         ))}
+        <li><a href="/conditions/" class="link-line">Conditions we treat</a></li>
       </ul>
     </nav>
     <div>
@@ -48,12 +49,12 @@ const year = new Date().getFullYear();
     <div class="mx-auto flex max-w-[1400px] flex-col justify-between gap-3 text-xs text-white/50 sm:flex-row">
       <p>© {year} {site.clinic}. All rights reserved.</p>
       <ul class="flex flex-wrap gap-x-6 gap-y-2">
-        <li><a href="/privacy" class="hover:text-gold">Privacy</a></li>
-        <li><a href="/notice-of-privacy-practices" class="hover:text-gold">HIPAA Notice</a></li>
-        <li><a href="/terms-conditions" class="hover:text-gold">Terms</a></li>
-        <li><a href="/medical-disclaimer" class="hover:text-gold">Medical Disclaimer</a></li>
-        <li><a href="/cookie-policy" class="hover:text-gold">Cookie Policy</a></li>
-        <li><a href="/accessibility" class="hover:text-gold">Accessibility</a></li>
+        <li><a href="/privacy/" class="hover:text-gold">Privacy</a></li>
+        <li><a href="/notice-of-privacy-practices/" class="hover:text-gold">HIPAA Notice</a></li>
+        <li><a href="/terms-conditions/" class="hover:text-gold">Terms</a></li>
+        <li><a href="/medical-disclaimer/" class="hover:text-gold">Medical Disclaimer</a></li>
+        <li><a href="/cookie-policy/" class="hover:text-gold">Cookie Policy</a></li>
+        <li><a href="/accessibility/" class="hover:text-gold">Accessibility</a></li>
         <li><button type="button" data-cookie-settings class="hover:text-gold">Cookie settings</button></li>
       </ul>
     </div>

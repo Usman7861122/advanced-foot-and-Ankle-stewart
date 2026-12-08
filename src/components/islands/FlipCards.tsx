@@ -73,7 +73,7 @@ export default function FlipCards({ cards }: { cards: Card[] }) {
                   <p className="text-white/90">{c.back}</p>
                 </div>
                 <a
-                  href={`/services/${c.slug}`}
+                  href={`/services/${c.slug}/`}
                   tabIndex={flipped ? 0 : -1}
                   onClick={(e) => e.stopPropagation()}
                   className="btn btn-outline relative self-start !min-h-[44px] !text-[12px]"

@@ -5,22 +5,24 @@ import { site } from '../../data/site';
 const SLIDES = [
   {
     img: '/images/hero-1-runner.jpg',
+    h: 1067,
     alt: 'Runner striding along rocky coastline at sunrise',
     eyebrow: 'Sports & performance podiatry',
     before: 'Stay on your feet.',
     last: 'Chase every sunrise.',
     text: 'From heel pain to ankle sprains, our board-certified podiatrists keep you moving.',
-    cta: { label: 'Sports injuries', href: '/services/sports-injuries' },
+    cta: { label: 'Sports injuries', href: '/services/sports-injuries/' },
     pos: '60% 40%',
   },
   {
     img: '/images/hero-2-climber.jpg',
+    h: 899,
     alt: 'Climber ascending a steep mountain rock wall',
     eyebrow: 'Strong ankles. Steady steps.',
     before: 'Every climb starts',
     last: 'from the ground up.',
     text: 'Balance, strength and healing, guided by surgeons who treat feet and ankles every day.',
-    cta: { label: 'Ankle & foot care', href: '/services' },
+    cta: { label: 'Ankle & foot care', href: '/services/' },
     pos: '70% 40%',
   },
   {
@@ -73,9 +75,11 @@ export default function HeroSlider() {
         >
           <motion.img
             src={s.img}
+            srcSet={`${s.img.replace('.jpg', '-640.jpg')} 640w, ${s.img.replace('.jpg', '-1024.jpg')} 1024w, ${s.img} 1600w`}
+            sizes="100vw"
             alt={s.alt}
-            width={2400}
-            height={1350}
+            width={1600}
+            height={s.h}
             fetchPriority={i === 0 ? 'high' : 'auto'}
             onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')}
             className="h-full w-full object-cover"

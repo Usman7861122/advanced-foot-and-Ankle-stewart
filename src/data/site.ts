@@ -9,6 +9,8 @@ export const site = {
   phone: '480-963-9000',
   phoneHref: 'tel:+14809639000',
   fax: '480-963-0375',
+  // Latitude and longitude of the office, from Google Maps (right-click the pin). Leave null until confirmed.
+  geo: null as null | { lat: number; lng: number },
   address: { street: '595 N Dobson Road, Suite D71', city: 'Chandler', state: 'AZ', zip: '85224' },
   hours: [
     { day: 'Monday – Thursday', time: '8:00 AM – 5:00 PM', days: [1, 2, 3, 4] },
@@ -16,17 +18,17 @@ export const site = {
     { day: 'Saturday – Sunday', time: 'Closed', days: [6, 0] },
   ],
   // One booking link for every Book button. TODO: replace with the real booking page.
-  bookingUrl: '/contact#appointment',
+  bookingUrl: '/contact/#appointment',
   // TODO: connect the contact form (Formspree, Netlify Forms, your own API ...)
   contactApi: '',
   nav: [
     { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'Services', href: '/services', mega: 'services' as const },
-    { label: 'Conditions', href: '/conditions', mega: 'conditions' as const },
-    { label: 'Providers', href: '/providers', mega: 'providers' as const },
-    { label: 'Blog', href: '/blog' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'About', href: '/about/' },
+    { label: 'Services', href: '/services/', mega: 'services' as const },
+    { label: 'Conditions', href: '/conditions/', mega: 'conditions' as const },
+    { label: 'Providers', href: '/providers/', mega: 'providers' as const },
+    { label: 'Blog', href: '/blog/' },
+    { label: 'Contact', href: '/contact/' },
   ],
 };
 

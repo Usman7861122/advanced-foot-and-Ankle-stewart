@@ -2,14 +2,24 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import Button from '../../components/ui/Button.astro';
 import { posts } from '../../data/site';
+import { blogLinks } from '../../data/blog-links';
+import { services } from '../../data/services';
+import { conditions } from '../../data/conditions';
 export function getStaticPaths() {
   return posts.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props;
 const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 const related = [...posts.filter((x) => x.category === p.category && x.slug !== p.slug), ...posts.filter((x) => x.category !== p.category && x.slug !== p.slug)].slice(0, 3);
+const careLinks = (blogLinks[p.slug] ?? []).map((href) => {
+  const [, kind, slug] = href.split('/');
+  if (kind === 'services') { const x = services.find((v) => v.slug === slug); return x && { href, label: `${x.title} care in Chandler` }; }
+  if (kind === 'conditions') { const x = conditions.find((v) => v.slug === slug); return x && { href, label: `${x.title}: symptoms and causes` }; }
+  return { href, label: 'Contact our Chandler office' };
+}).filter(Boolean) as { href: string; label: string }[];
 const ld = {
-  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.date,
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.date, dateModified: p.date,
+  image: new URL(p.img, Astro.site ?? 'https://www.advancedfootankle.com').href,
   author: { '@type': 'Person', name: p.author || 'Advanced Foot & Ankle Specialists of Arizona' },
   publisher: { '@type': 'Organization', name: 'Advanced Foot & Ankle Specialists of Arizona' },
 };
@@ -25,10 +35,18 @@ const ld = {
         {p.author && <><span aria-hidden="true">·</span><span>By {p.author}</span></>}
       </div>
       <div class="mt-8 text-lg leading-relaxed text-navy-900/80 [&_a]:text-gold [&_a]:underline [&_h2]:mt-12 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:text-navy-900 [&_h3]:mt-8 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:text-navy-900 [&_li]:mt-2 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-5 [&_strong]:text-navy-900 [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:marker:text-gold" set:html={p.body.join('\n')} />
+      {careLinks.length > 0 && (
+        <div class="mt-14 border-t border-navy-900/15 pt-10">
+          <p class="eyebrow">Related care</p>
+          <ul class="mt-4 space-y-3 text-lg">
+            {careLinks.map((l) => <li><a href={l.href} class="link-line text-navy-900">{l.label} <span class="text-gold" aria-hidden="true">→</span></a></li>)}
+          </ul>
+        </div>
+      )}
       <div class="mt-14 border-t border-navy-900/15 pt-10">
         <p class="font-serif text-3xl text-navy-900">Questions about your feet?</p>
         <p class="mt-2 text-navy-900/70">Our team in Chandler is happy to help. This article is for general information and is not a substitute for a medical exam.</p>
-        <div class="mt-6 flex flex-wrap gap-4"><Button book variant="book-dark">Book Appointment</Button><Button href="/blog" variant="outline" class="text-navy-900">All articles</Button></div>
+        <div class="mt-6 flex flex-wrap gap-4"><Button book variant="book-dark">Book Appointment</Button><Button href="/blog/" variant="outline" class="text-navy-900">All articles</Button></div>
       </div>
     </div>
   </article>
@@ -38,7 +56,7 @@ const ld = {
       <ul class="mt-8 grid gap-8 md:grid-cols-3">
         {related.map((r) => (
           <li>
-            <a href={`/blog/${r.slug}`} class="group block">
+            <a href={`/blog/${r.slug}/`} class="group block">
               <div class="photo aspect-[4/3] overflow-hidden"><img src={r.img} alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
               <p class="mt-4 text-xs uppercase tracking-[0.2em] text-gold">{r.category}</p>
               <h3 class="mt-2 font-serif text-2xl transition-colors group-hover:text-gold">{r.title}</h3>

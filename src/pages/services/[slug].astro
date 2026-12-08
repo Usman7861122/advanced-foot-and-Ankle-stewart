@@ -1,5 +1,7 @@
 ---
 import { conditionLinksFor } from '../../data/pairs';
+import { blogLinks } from '../../data/blog-links';
+import { posts } from '../../data/site';
 import PageLayout from '../../layouts/PageLayout.astro';
 import Contact from '../../components/home/Contact.astro';
 import Button from '../../components/ui/Button.astro';
@@ -26,12 +28,13 @@ const steps = [
   { t: 'A clear plan', d: 'You hear what we found, in plain words, with every option explained, simple care first.' },
   { t: 'Support to recovery', d: 'We follow up, adjust the plan and help you stay active and pain-free.' },
 ];
+const readingPosts = posts.filter((x) => (blogLinks[x.slug] ?? []).includes(`/services/${s.slug}/`)).slice(0, 2);
 const pairLinks = conditionLinksFor(s.slug);
 ---
 <PageLayout title={`${s.title} in Chandler, AZ`} eyebrow={s.group} lede={s.summary.length < 120 ? `${s.summary} We explain every option in plain words, with simple care first.` : s.summary} image={hero}>
   {s.slug === 'heel-pain' && <HeelPain />}
   {s.slug === 'plantar-fasciitis' && <PlantarFasciitis />}
-  {topic && <TopicPage topic={topic} related={others.map((o) => ({ title: o.title, href: `/services/${o.slug}` }))} />}
+  {topic && <TopicPage topic={topic} related={others.map((o) => ({ title: o.title, href: `/services/${o.slug}/` }))} />}
   {!custom && !topic && (
     <section class="bg-ivory px-6 py-24 lg:px-10">
       <div class="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1.2fr_0.8fr]">
@@ -60,6 +63,16 @@ const pairLinks = conditionLinksFor(s.slug);
         <p class="eyebrow">Keep reading</p>
         <ul class="mt-4 flex flex-wrap gap-x-10 gap-y-3 text-lg">
           {pairLinks.map((l) => <li><a href={l.href} class="link-line text-navy-900">{l.label} <span class="text-gold" aria-hidden="true">→</span></a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+  {readingPosts.length > 0 && (
+    <section class="bg-ivory px-6 pb-16 lg:px-10">
+      <div class="mx-auto max-w-[1400px]">
+        <p class="eyebrow">Related reading</p>
+        <ul class="mt-4 space-y-3 text-lg">
+          {readingPosts.map((x) => <li><a href={`/blog/${x.slug}/`} class="link-line text-navy-900">{x.title} <span class="text-gold" aria-hidden="true">→</span></a></li>)}
         </ul>
       </div>
     </section>
