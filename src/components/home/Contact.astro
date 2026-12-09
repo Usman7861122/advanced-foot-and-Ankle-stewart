@@ -1,11 +1,10 @@
 ---
 import HoursToday from '../ui/HoursToday.astro';
+import GhlForm from '../ui/GhlForm.astro';
 import { site } from '../../data/site';
-import { services } from '../../data/services';
 const a = site.address;
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.street}, ${a.city}, ${a.state} ${a.zip}`)}`;
 const embed = `https://www.google.com/maps?q=${encodeURIComponent(`${a.street}, ${a.city}, ${a.state} ${a.zip}`)}&z=15&output=embed`;
-const field = 'w-full rounded-[3px] border border-white/25 bg-transparent px-4 py-3.5 text-white placeholder:text-white/40 focus:border-gold focus:outline-none';
 ---
 <section id="contact" class="bg-navy-950 px-6 py-24 text-white lg:px-10 lg:py-36">
   <div class="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-2 lg:gap-24">
@@ -36,25 +35,11 @@ const field = 'w-full rounded-[3px] border border-white/25 bg-transparent px-4 p
       </dl>
     </div>
 
-    <form id="appointment" action={site.contactApi || undefined} method="post" class="space-y-5 scroll-mt-32">
+    <div>
       <h3 class="font-serif text-3xl">Request an appointment</h3>
-      <div class="grid gap-5 sm:grid-cols-2">
-        <label class="block"><span class="mb-2 block text-xs uppercase tracking-[0.2em] text-white/70">Full name</span><input class={field} type="text" name="name" autocomplete="name" required /></label>
-        <label class="block"><span class="mb-2 block text-xs uppercase tracking-[0.2em] text-white/70">Phone</span><input class={field} type="tel" name="phone" autocomplete="tel" required /></label>
-      </div>
-      <label class="block"><span class="mb-2 block text-xs uppercase tracking-[0.2em] text-white/70">Email</span><input class={field} type="email" name="email" autocomplete="email" required /></label>
-      <label class="block">
-        <span class="mb-2 block text-xs uppercase tracking-[0.2em] text-white/70">I am interested in</span>
-        <select class={`${field} bg-navy-950`} name="interest">
-          <option value="">Choose a service</option>
-          {services.map((s) => <option value={s.slug}>{s.title}</option>)}
-          <option value="other">Something else</option>
-        </select>
-      </label>
-      <label class="block"><span class="mb-2 block text-xs uppercase tracking-[0.2em] text-white/70">Message</span><textarea class={field} name="message" rows="4"></textarea></label>
-      <button type="submit" class="btn btn-book w-full sm:w-auto">Request Appointment</button>
-      <p class="text-xs text-white/50">Please do not include private medical details. For urgent problems, call us.</p>
-    </form>
+      <p class="mt-3 text-sm text-white/60">Please do not include private medical details. For urgent problems, call us.</p>
+      <div class="mt-6 rounded-[8px] bg-white p-1"><GhlForm /></div>
+    </div>
 
     <div class="photo relative h-[360px] border border-white/15 lg:col-span-2 lg:h-[440px]">
       <iframe

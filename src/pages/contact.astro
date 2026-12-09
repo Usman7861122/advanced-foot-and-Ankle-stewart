@@ -2,14 +2,12 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import Reveal from '../components/islands/Reveal';
 import HoursToday from '../components/ui/HoursToday.astro';
+import GhlForm from '../components/ui/GhlForm.astro';
 import { site } from '../data/site';
-import { services } from '../data/services';
 const a = site.address;
 const full = `${a.street}, ${a.city}, ${a.state} ${a.zip}`;
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(full)}`;
 const embed = `https://www.google.com/maps?q=${encodeURIComponent(full)}&z=15&output=embed`;
-const field = 'w-full rounded-[3px] border border-navy-900/25 bg-white/60 px-4 py-3.5 text-navy-900 placeholder:text-navy-900/40 focus:border-gold focus:outline-none';
-const label = 'mb-2 block text-xs uppercase tracking-[0.2em] text-navy-900/65';
 const steps = [
   { t: 'You send a request', d: 'Fill in the short form, or just call us. It takes about a minute.' },
   { t: 'We call you back', d: 'Our friendly team finds a time that fits your day, often the same or next day.' },
@@ -49,26 +47,12 @@ const faqs = [
   <section class="bg-ivory px-6 py-20 lg:px-10 lg:py-28">
     <div class="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
       <Reveal client:visible>
-        <form id="appointment" action={site.contactApi || undefined} method="post" class="scroll-mt-32 space-y-5">
+        <div>
           <p class="eyebrow">Request an appointment</p>
           <h2 class="text-[clamp(2.2rem,4.4vw,3.6rem)] text-navy-900">Tell us what <em class="text-gold">hurts.</em></h2>
-          <div class="grid gap-5 pt-4 sm:grid-cols-2">
-            <label class="block"><span class={label}>Full name</span><input class={field} type="text" name="name" autocomplete="name" required /></label>
-            <label class="block"><span class={label}>Phone</span><input class={field} type="tel" name="phone" autocomplete="tel" required /></label>
-          </div>
-          <label class="block"><span class={label}>Email</span><input class={field} type="email" name="email" autocomplete="email" required /></label>
-          <label class="block">
-            <span class={label}>I am interested in</span>
-            <select class={field} name="interest">
-              <option value="">Choose a service</option>
-              {services.map((s) => <option value={s.slug}>{s.title}</option>)}
-              <option value="other">Something else</option>
-            </select>
-          </label>
-          <label class="block"><span class={label}>Message</span><textarea class={field} name="message" rows="5"></textarea></label>
-          <button type="submit" class="btn btn-book-dark w-full sm:w-auto">Request Appointment</button>
-          <p class="text-xs text-navy-900/55">Please do not include private medical details. For urgent problems, call us.</p>
-        </form>
+          <p class="mt-4 text-xs text-navy-900/55">Please do not include private medical details. For urgent problems, call us.</p>
+          <div class="mt-8"><GhlForm /></div>
+        </div>
       </Reveal>
 
       <Reveal client:visible>

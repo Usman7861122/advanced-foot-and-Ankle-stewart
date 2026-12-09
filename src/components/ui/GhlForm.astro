@@ -1,0 +1,28 @@
+---
+// Appointment request form from GoHighLevel (Iron Health Solutions account).
+// The same form is used on the home page and the contact page. The script sizes the frame to fit the form.
+const formId = 'kCtQl1jOOfHvaqKMxGXH';
+---
+<div id="appointment" class="scroll-mt-32">
+  <iframe
+    src={`https://api.ironhealthsolutions.com/widget/form/${formId}`}
+    style="width:100%;height:897px;border:none;border-radius:8px"
+    id={`inline-${formId}`}
+    loading="lazy"
+    data-layout="{'id':'INLINE'}"
+    data-trigger-type="alwaysShow"
+    data-trigger-value=""
+    data-activation-type="alwaysActivated"
+    data-activation-value=""
+    data-deactivation-type="neverDeactivate"
+    data-deactivation-value=""
+    data-form-name="Appointment Request"
+    data-height="897"
+    data-layout-iframe-id={`inline-${formId}`}
+    data-form-id={formId}
+    data-cookie-consent="true"
+    data-cookie-consent-provider="auto"
+    title="Appointment Request"
+  ></iframe>
+  <script is:inline src="https://api.ironhealthsolutions.com/js/form_embed.js"></script>
+</div>

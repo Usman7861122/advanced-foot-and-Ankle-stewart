@@ -19,8 +19,6 @@ export const site = {
   ],
   // One booking link for every Book button. TODO: replace with the real booking page.
   bookingUrl: '/contact/#appointment',
-  // TODO: connect the contact form (Formspree, Netlify Forms, your own API ...)
-  contactApi: '',
   nav: [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about/' },
